@@ -5,16 +5,23 @@ import pandas as pd
 
 try:
     from .data_fetch import (
-        get_team_id, scoreboard_has_game, team_games_between, 
+        get_team_id, scoreboard_has_game, team_games_between,
         last_n_results, head_to_head_last_n
     )
     from .metrics import predict_matchup
 except ImportError:
-    from src.data_fetch import (
-        get_team_id, scoreboard_has_game, team_games_between, 
-        last_n_results, head_to_head_last_n
-    )
-    from src.metrics import predict_matchup
+    try:
+        from src.data_fetch import (
+            get_team_id, scoreboard_has_game, team_games_between,
+            last_n_results, head_to_head_last_n
+        )
+        from src.metrics import predict_matchup
+    except ImportError:
+        from data_fetch import (
+            get_team_id, scoreboard_has_game, team_games_between,
+            last_n_results, head_to_head_last_n
+        )
+        from metrics import predict_matchup
 
 
 def fmt_results(df: pd.DataFrame) -> str:

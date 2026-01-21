@@ -11,7 +11,10 @@ from nba_api.stats.static import teams
 try:
     from .data_fetch import team_games_between, last_n_results, get_team_season_stats
 except ImportError:
-    from src.data_fetch import team_games_between, last_n_results, get_team_season_stats
+    try:
+        from src.data_fetch import team_games_between, last_n_results, get_team_season_stats
+    except ImportError:
+        from data_fetch import team_games_between, last_n_results, get_team_season_stats
 
 try:
     from bs4 import BeautifulSoup

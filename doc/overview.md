@@ -15,26 +15,32 @@ Build a Python-based NBA matchup analysis tool that pulls recent game data and o
 
 **Core Script**
 
-* `matchup_report.py`
-* CLI-driven (e.g. `python matchup_report.py --matchup NOP@IND`)
+* `src/matchup_report.py`
+* CLI-driven (e.g. `python src/matchup_report.py --matchup NOP@IND`)
 * Uses `nba_api` to fetch:
 
   * Games played in last X days
   * Rest days since last game
   * Recent results (last 5 games)
 
+**Module Test Script**
+
+* `src/test_modules.py`
+* CLI-driven (e.g. `python src/test_modules.py --matchup NOP@IND`)
+* Verifies module imports and report generation end-to-end
+
 **Known Working Pieces**
 
 * CLI parsing works
 * Team-level rest and recent-game counts work
-* Basic printed report structure exists
+* Caching is implemented with daily invalidation
+* Module-based report generation works
+* Terminal report formatting is in place
 * Codex can open, edit, and refactor files directly in the repo
 
 **Known Issues**
 
-* Error when querying/displaying “last 5 games” (likely empty dataframe, index mismatch, or API response edge case)
-* No caching → repeated runs hit the API every time
-* Output is text-only and raw (no formatting, no UI)
+* None currently documented
 
 ---
 
@@ -54,46 +60,22 @@ Speed and clarity matter more than academic completeness.
 
 ## Immediate Next Steps (Suggested Order)
 
-### 1. Fix the Last-5-Games Error (High Priority)
+### 1. Run a few real matchups
 
-* Add defensive checks:
+* Spot-check outputs with current teams/dates
+* Verify caching behavior across multiple runs
 
-  * Empty results
-  * Fewer than 5 games available
-* Ensure consistent sorting by game date
-* Fail gracefully (print “N/A” instead of crashing)
+### 2. Keep the CLI stable while evolving internals
 
-### 2. Add Simple Local Caching
+* `src/matchup_report.py` should remain the primary entrypoint
+* `src/test_modules.py` should remain the module verification script
 
-* Cache API responses by:
-
-  * Team
-  * Date range
-* Use:
-
-  * JSON or pickle
-  * Time-based invalidation (e.g. 12–24 hours)
-* Goal: faster iteration + fewer API calls
-
-### 3. Normalize Output Structure
-
-* Standardize sections:
-
-  * Header (matchup, date)
-  * Rest & schedule metrics
-  * Recent results (tabular)
-* Keep it terminal-friendly for now
-
-### 4. Prepare for UI Layer
+### 3. Prepare for UI Layer (Optional, Later)
 
 Do **not** build UI yet, but:
 
-* Refactor logic into functions/modules:
-
-  * `data_fetch.py`
-  * `metrics.py`
-  * `report.py`
-* Make one function return a clean Python dict → future UI-ready
+* Keep `report.generate_matchup_report()` returning a clean dict
+* Avoid coupling output formatting to data collection
 
 ---
 
