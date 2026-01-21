@@ -42,6 +42,11 @@ Build a Python-based NBA matchup analysis tool that pulls recent game data and o
 
 * None currently documented
 
+**Docs**
+
+* `ai.md` - AI onboarding entry point and navigation
+* `app_structure.md` - File catalog and ownership
+
 ---
 
 ## Design Intent (Important Context)
