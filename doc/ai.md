@@ -2,10 +2,13 @@
 
 This is the entry point for AI agents working in this repo. Use the table of contents to decide what context you need.
 
+## Overview
+
 ## Table of contents
 
 - Project overview and goals: `doc/overview.md`
-- File catalog and ownership: `app_structure.md`
+- Task list and priorities: `doc/TODO.md`
+- File catalog and ownership: `doc/app_structure.md`
 - Primary CLI entrypoint: `src/matchup_report.py`
 - Module verification script: `src/test_modules.py`
 - Data fetching and caching: `src/data_fetch.py`

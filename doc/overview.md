@@ -3,7 +3,7 @@
 ## Current State
 
 **Goal**
-Build a Python-based NBA matchup analysis tool that pulls recent game data and outputs a quick, betting-oriented summary (rest, recent games, last results, etc.).
+Build a Python-based NBA matchup analysis tool that pulls recent game data and outputs a quick, betting-oriented summary.  
 
 **Environment**
 
@@ -44,8 +44,9 @@ Build a Python-based NBA matchup analysis tool that pulls recent game data and o
 
 **Docs**
 
-* `ai.md` - AI onboarding entry point and navigation
-* `app_structure.md` - File catalog and ownership
+* `doc/ai.md` - AI onboarding entry point and navigation
+* `doc/app_structure.md` - File catalog and ownership
+* `doc/TODO.md` - Current task list and next steps
 
 ---
 
@@ -63,24 +64,9 @@ Speed and clarity matter more than academic completeness.
 
 ---
 
-## Immediate Next Steps (Suggested Order)
+## Next Steps
 
-### 1. Run a few real matchups
-
-* Spot-check outputs with current teams/dates
-* Verify caching behavior across multiple runs
-
-### 2. Keep the CLI stable while evolving internals
-
-* `src/matchup_report.py` should remain the primary entrypoint
-* `src/test_modules.py` should remain the module verification script
-
-### 3. Prepare for UI Layer (Optional, Later)
-
-Do **not** build UI yet, but:
-
-* Keep `report.generate_matchup_report()` returning a clean dict
-* Avoid coupling output formatting to data collection
+See `doc/TODO.md` for the current task list and priorities.
 
 ---
 

@@ -7,6 +7,7 @@ This document catalogs what files contain what.
 - `.gitignore` - Git ignore rules (cache, venvs, IDE files).
 - `ai.md` - AI onboarding entry point and navigation.
 - `app_structure.md` - File catalog and ownership.
+- `TODO.md` - Current task list and next steps.
 - `index.js` - Unused placeholder (not part of the Python tooling).
 - `doc/overview.md` - Project overview, goals, and current state.
 - `src/` - Python implementation.
